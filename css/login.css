@@ -10,9 +10,10 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 40px;
+    margin-block: 40px;
     border-radius: 20px;
-    height: 400px;
+    max-width: 420px;
+    margin-inline: auto;
     padding: 50px;
 
 }
@@ -93,4 +94,110 @@ body {
 .forgot:focus-visible {
     color: #ffffff;
     text-decoration: underline;
+}
+
+/* ---- login / register additions ---- */
+[hidden] {
+    display: none !important;
+}
+
+.input-field label {
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: -6px;
+}
+
+.hint {
+    text-align: left;
+    color: #b0b0b3;
+    font-size: 13px;
+    margin-top: -6px;
+}
+
+#confirm-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Login / Create account tabs */
+.tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.tabs button {
+    padding: 8px 16px;
+    font-size: 15px;
+    color: #ffffff;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+    border-bottom-color: #6aaa64;
+    font-weight: bold;
+}
+
+.tabs button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Logged-in view */
+#logged-in {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 300px;
+}
+
+a.btn {
+    text-decoration: none;
+}
+
+.btn-secondary {
+    background-color: #3a3a3c;
+}
+
+.btn-secondary:hover {
+    background-color: #4a4a4c;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Feedback message: text + a symbol, so it doesn't rely on color alone */
+.message {
+    min-height: 1.5em;
+    margin-top: 16px;
+}
+
+.message.error {
+    color: #ff8a80;
+}
+
+.message.error::before {
+    content: "✖ ";
+}
+
+.message.success {
+    color: #8fd18a;
+}
+
+.message.success::before {
+    content: "✔ ";
+}
+
+@media (max-width: 480px) {
+    .log-form {
+        padding: 24px 16px;
+        margin-block: 16px;
+    }
 }

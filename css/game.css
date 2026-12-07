@@ -105,3 +105,13 @@ hr {
     border-radius: 10px;
     margin: 20px;
 }
+/* Logged-in user / guest line under the title */
+.user-status {
+    color: #d7dadc;
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+.user-status a {
+    color: #8fd18a;
+}
