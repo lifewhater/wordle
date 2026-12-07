@@ -66,7 +66,7 @@ function makeKey(key) {
 // ----- keyboard input -----
 
 // the real keyboard
-document.addEventListener("keydown", function (event) {
+document.addEventListener("keyup", function (event) {
     // if a button or link is selected (like New Game or a menu link), let Enter use that instead
     if (event.key == "Enter" && (event.target.tagName == "BUTTON" || event.target.tagName == "A")) return;
     // don't block shortcuts like Ctrl+R
