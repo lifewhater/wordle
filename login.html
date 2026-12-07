@@ -1,17 +1,66 @@
-<html>
-  <head>
-    <title>Login</title>
-    <link rel="stylesheet" href="css/login.css">
-  </head>
-  <body>
-    <div class="log-form">
-      <h2 class="heading">Login to your account</h2>
-      <form class="input-field">
-        <input type="text" title="username" placeholder="username" />
-        <input type="password" title="username" placeholder="password" />
-        <button type="submit" class="btn">Login</button>
-        <a class="forgot" href="#">Forgot Username?</a>
-      </form>
-    </div>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login / Register - Wordle</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="index.html">WORDLE</a>
+    <!-- js/common.js changes this when someone is logged in -->
+    <p class="user-status" id="user-status">Playing as guest</p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="game.html">Play</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="creator.html">Creators</a>
+        <a href="login.html" id="account-link" class="active" aria-current="page">Login / Register</a>
+    </nav>
+</header>
+<main>
+<!-- login.js shows the account section when logged in, or the forms when not -->
+<section id="account" hidden>
+    <h1>Your Account</h1>
+    <p>You are logged in as <b id="account-name"></b>.</p>
+    <p><a class="button" href="game.html">Play</a> <button onclick="logout()">Log out</button></p>
+</section>
+
+<section id="forms" hidden>
+    <h1>Login / Register</h1>
+
+    <form id="login-form" class="box">
+        <h2>Log in</h2>
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username" required>
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" required>
+        <p class="error" id="login-error" role="alert"></p>
+        <button type="submit">Log in</button>
+    </form>
+
+    <form id="register-form" class="box">
+        <h2>Create an account</h2>
+        <label for="register-username">Username (3-30 letters, numbers or _)</label>
+        <input type="text" id="register-username" required>
+        <label for="register-password">Password (at least 8 characters)</label>
+        <input type="password" id="register-password" required>
+        <label for="register-confirm">Confirm password</label>
+        <input type="password" id="register-confirm" required>
+        <p class="error" id="register-error" role="alert"></p>
+        <button type="submit">Create account</button>
+    </form>
+
+</section>
+</main>
+<footer>
+    <p>Wordle - CSci 130 Web Programming project, Fall 2026. Based on Wordle by Josh Wardle.</p>
+</footer>
+
+<!-- common.js: callApi, formatTime, logout, and the login status in the header -->
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</body>
 </html>

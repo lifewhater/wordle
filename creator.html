@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Creators - Wordle</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="index.html">WORDLE</a>
+    <!-- js/common.js changes this when someone is logged in -->
+    <p class="user-status" id="user-status">Playing as guest</p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="game.html">Play</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="creator.html" class="active" aria-current="page">Creators</a>
+        <a href="login.html" id="account-link">Login / Register</a>
+    </nav>
+</header>
+<main>
+
+<h1>Creators</h1>
+<p>We made this Wordle game for our CSci 130 Web Programming final project using HTML, CSS, JavaScript,
+    AJAX, JSON, PHP and MySQL, without any frameworks.</p>
+
+<h2>Prabhjot Singh</h2>
+<p><b>Role:</b> Front end, game logic and SQL</p>
+<p><b>Contributions:</b></p>
+<ul>
+    <li>Built all six pages (Home, Rules, Creators, Play, Login / Register and Leaderboard) with HTML and CSS,
+        including the shared header and menu, the mobile layout, and the accessibility features.</li>
+    <li>Wrote the Wordle game in JavaScript: the board, the on-screen and physical keyboard, checking guesses
+        (including repeated letters), the timer and the scoring.</li>
+    <li>Wrote the JavaScript that talks to the server with AJAX for logging in, saving games, showing stats
+        and sorting the leaderboard.</li>
+    <li>Designed the database tables and wrote the SQL queries for the stats and the leaderboard.</li>
+</ul>
+
+<h2>Pawanjit Sakaria</h2>
+<p><b>Role:</b> Back end (PHP)</p>
+<p><b>Contributions:</b></p>
+<ul>
+    <li>Built the PHP API that sends the word lists, registers and logs in players, starts and completes games,
+        and returns stats and the leaderboard as JSON.</li>
+    <li>Handled security: hashed passwords, sessions, protected routes and checking every input on the server.</li>
+    <li>Made the server work out each score again by itself, reject a game being completed twice, and stop players
+        from changing other players' games.</li>
+</ul>
+
+<h2>Credits</h2>
+<ul>
+    <li>Wordle was created by Josh Wardle.</li>
+    <li>Allowed guesses list (14,855 words): [add the website you got the list from]</li>
+    <li>Answers list (2,067 common words): picked from the allowed list using the wordfreq word frequency
+        data (Robyn Speer, github.com/rspeer/wordfreq).</li>
+    <li>All of the game code was written by us.</li>
+</ul>
+</main>
+<footer>
+    <p>Wordle - CSci 130 Web Programming project, Fall 2026. Based on Wordle by Josh Wardle.</p>
+</footer>
+
+<!-- common.js: callApi, formatTime, logout, and the login status in the header -->
+<script src="js/common.js"></script>
+</body>
+</html>

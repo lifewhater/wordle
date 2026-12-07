@@ -1,26 +1,68 @@
-<html>
-    <head>
-        <title>Wordle</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=0, user-scalable=no">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Play - Wordle</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="index.html">WORDLE</a>
+    <!-- js/common.js changes this when someone is logged in -->
+    <p class="user-status" id="user-status">Playing as guest</p>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="game.html" class="active" aria-current="page">Play</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="creator.html">Creators</a>
+        <a href="login.html" id="account-link">Login / Register</a>
+    </nav>
+</header>
+<main>
 
-        <link rel="stylesheet" href="css/game.css">
-        <script src="js/game.js"></script>
-    </head>
+<h1>Play Wordle</h1>
 
-    <body>
-        
-        <h1 id="title" style="color: white;">WORDLE</h1>
-        <hr>
-        <br>
+<p class="game-info">
+    Time: <b id="timer">00:00:00</b> &nbsp; | &nbsp; Possible score: <b id="possible">1024</b>
+</p>
 
-        <div id="board"></div>
-        <p id="score" aria-live="polite"></p>
+<!-- messages like "Not in word list" (aria-live makes screen readers read them out) -->
+<p id="message" aria-live="polite"></p>
+<!-- not shown on screen: tells screen reader users the result of each guess (correct / wrong spot / not in word) -->
+<p id="guess-result" class="sr-only" aria-live="polite"></p>
 
-        <br>
-        <h1 id="answer"></h1>
-        <button id="new-game" onclick="location.reload()">New Game</button>
+<!-- game.js fills these in -->
+<div id="board"></div>
+<div id="keyboard"></div>
 
+<p><button id="new-game">New Game</button></p>
 
-    </body>
+<!-- shown when the game ends -->
+<div id="summary" class="box" hidden>
+    <h2>Game Over</h2>
+    <p id="summary-text"></p>
+</div>
+
+<!-- game.js shows the stats box when logged in, or the guest box when not -->
+<div id="stats" class="box" hidden>
+    <h2>Your Stats</h2>
+    <p>Score: <b id="stat-score">0</b></p>
+    <p>Games played: <b id="stat-played">0</b></p>
+    <p>Games won: <b id="stat-won">0</b></p>
+    <p>Completed games: <b id="stat-completed">0</b></p>
+    <p>Total time: <b id="stat-time">00:00:00</b></p>
+</div>
+<p id="guest-box" class="box" hidden>You are playing as a guest, so your games are not saved.
+    <a href="login.html">Log in</a> to save your score.</p>
+</main>
+<footer>
+    <p>Wordle - CSci 130 Web Programming project, Fall 2026. Based on Wordle by Josh Wardle.</p>
+</footer>
+
+<!-- common.js: callApi, formatTime, logout, and the login status in the header -->
+<script src="js/common.js"></script>
+<script src="js/game.js"></script>
+</body>
 </html>
